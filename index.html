@@ -579,7 +579,7 @@
             --foil: linear-gradient(180deg, #f4e9cc 0%, #dfc88f 45%, #bfa56c 100%);
         }
 
-        .skill, .cv-box, .rack-card, .nav-box, .contact-item {
+        .skill, .cv-box, .rack-card, .contact-item {
             --rx: 0deg; --ry: 0deg; --tz: 0px; --mx: 50%; --my: 50%;
             position: relative;
             border: 2px solid transparent;
@@ -606,7 +606,7 @@
         }
 
         /* Soft halo that travels around the box (outside only) */
-        .skill::before, .cv-box::before, .rack-card::before, .nav-box::before, .contact-item::before {
+        .skill::before, .cv-box::before, .rack-card::before, .contact-item::before {
             content: '';
             position: absolute;
             inset: -7px;
@@ -634,7 +634,7 @@
         .projects-grid .rack-card:nth-child(3n) { animation-delay: -3s, -3s; }
         .cv-box { animation-delay: -.8s, -.8s; }
 
-        .skill:hover, .cv-box:hover, .rack-card:hover, .nav-box:hover, .contact-item:hover {
+        .skill:hover, .cv-box:hover, .rack-card:hover, .contact-item:hover {
             --tz: 16px;
             box-shadow:
                 inset 0 1px 0 rgba(245,236,210,.35),
@@ -882,28 +882,57 @@
            NAV 3D BOXES (About / Contact)  +  3D CONTACT POPUP
            ===================================================== */
         nav { gap: 22px; align-items: center; }
-        .nav-box {
+        /* ---- Light glass buttons -> turn GOLD when the mouse is on them ---- */
+        .nav-box, .button.glass {
+            --rx: 0deg; --ry: 0deg; --tz: 0px; --mx: 50%; --my: 50%;
+            position: relative;
+            isolation: isolate;
             cursor: pointer;
-            padding: 11px 26px;
-            border-radius: 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,.45);
+            color: var(--ink);
+            text-shadow: none;
+            background: transparent;
+            box-shadow: none;
+            transform-style: preserve-3d;
+            transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--tz));
+            transition: transform .22s ease-out, box-shadow .35s ease, border-color .35s ease, color .35s ease, text-shadow .35s ease;
+            will-change: transform;
+        }
+        .nav-box {
+            padding: 12px 28px;
             font-size: 13px;
             font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
-            color: var(--ink);
         }
-        .nav-box > span {
-            display: inline-block;
-            transform: translateZ(22px);
-            background: var(--foil);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
-            filter: drop-shadow(0 1px 0 #2a2418);
+        /* gold layer - invisible until hover */
+        .nav-box::before, .button.glass::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: linear-gradient(180deg, #f6e9bd 0%, #e2c27e 48%, #bf9f60 100%);
+            opacity: 0;
+            transition: opacity .35s ease;
+            pointer-events: none;
+            z-index: -1;
         }
-        .nav-box:active { --tz: 2px; }
-        .nav-box:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+        .nav-box > span { display: inline-block; transform: translateZ(22px); }
+        .button.glass > span { display: inline-block; transform: translateZ(18px); }
+
+        .nav-box:hover, .button.glass:hover {
+            --tz: 10px;
+            color: #2a1d05;
+            text-shadow: none;
+            border-color: #efe2bf;
+            background: transparent;
+            box-shadow: none;
+        }
+        .nav-box:hover::before, .button.glass:hover::before { opacity: 1; }
+        .nav-box:active, .button.glass:active { --tz: 1px; }
+        .nav-box:focus, .button.glass:focus { outline: none; }
+        .nav-box:focus-visible, .button.glass:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 
         /* Contact popup */
         #contactModal .panel {
@@ -992,7 +1021,7 @@
             <h2 id="sub-title"></h2>
             
             <div class="action-buttons">
-                <button class="button primary" onclick="openModal('workModal')">View My Work <i class="fas fa-arrow-right"></i></button>
+                <button class="button glass" onclick="openModal('workModal')"><span>View My Work <i class="fas fa-arrow-right"></i></span></button>
             </div>
         </section>
     </main>
@@ -1320,7 +1349,7 @@
         }
 
         // 3D tilt + light that follows the mouse on every gold box
-        document.querySelectorAll('.skill, .cv-box, .rack-card, .nav-box, .contact-item').forEach(el => {
+        document.querySelectorAll('.skill, .cv-box, .rack-card, .nav-box, .contact-item, .button.glass').forEach(el => {
             el.addEventListener('mousemove', e => {
                 const r = el.getBoundingClientRect();
                 const x = (e.clientX - r.left) / r.width - 0.5;
