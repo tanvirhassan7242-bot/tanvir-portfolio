@@ -579,7 +579,7 @@
             --foil: linear-gradient(180deg, #f4e9cc 0%, #dfc88f 45%, #bfa56c 100%);
         }
 
-        .skill, .cv-box, .rack-card {
+        .skill, .cv-box, .rack-card, .nav-box, .contact-item {
             --rx: 0deg; --ry: 0deg; --tz: 0px; --mx: 50%; --my: 50%;
             position: relative;
             border: 2px solid transparent;
@@ -606,7 +606,7 @@
         }
 
         /* Soft halo that travels around the box (outside only) */
-        .skill::before, .cv-box::before, .rack-card::before {
+        .skill::before, .cv-box::before, .rack-card::before, .nav-box::before, .contact-item::before {
             content: '';
             position: absolute;
             inset: -7px;
@@ -634,7 +634,7 @@
         .projects-grid .rack-card:nth-child(3n) { animation-delay: -3s, -3s; }
         .cv-box { animation-delay: -.8s, -.8s; }
 
-        .skill:hover, .cv-box:hover, .rack-card:hover {
+        .skill:hover, .cv-box:hover, .rack-card:hover, .nav-box:hover, .contact-item:hover {
             --tz: 16px;
             box-shadow:
                 inset 0 1px 0 rgba(245,236,210,.35),
@@ -877,8 +877,93 @@
             #profileModal .about-grid h2 { font-size: calc(24px * var(--fit)); }
         }
 
+
+        /* =====================================================
+           NAV 3D BOXES (About / Contact)  +  3D CONTACT POPUP
+           ===================================================== */
+        nav { gap: 22px; align-items: center; }
+        .nav-box {
+            cursor: pointer;
+            padding: 11px 26px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--ink);
+        }
+        .nav-box > span {
+            display: inline-block;
+            transform: translateZ(22px);
+            background: var(--foil);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            filter: drop-shadow(0 1px 0 #2a2418);
+        }
+        .nav-box:active { --tz: 2px; }
+        .nav-box:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+        /* Contact popup */
+        #contactModal .panel {
+            animation: flipIn .55s cubic-bezier(.2,.8,.2,1) forwards;
+            box-shadow:
+                0 30px 90px rgba(0,0,0,.8),
+                inset 0 0 25px rgba(214,182,117,.05),
+                inset 0 1px 0 rgba(245,236,210,.18),
+                0 6px 0 #1a1b1f, 0 7px 0 rgba(214,182,117,.14);
+        }
+        @keyframes flipIn {
+            from { transform: perspective(1000px) rotateX(-22deg) translateY(30px) scale(.94); opacity: 0; }
+            to   { transform: perspective(1000px) rotateX(0) translateY(0) scale(1); opacity: 1; }
+        }
+        .contact-title {
+            font-size: 1.8rem;
+            margin: 12px 0 8px;
+            font-weight: 800;
+            background: linear-gradient(180deg, #f6ecd0 0%, #dcc58c 40%, #b99a5c 58%, #e6d3a1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            filter: drop-shadow(0 2px 0 #5a4a2a) drop-shadow(0 4px 0 #3b3120) drop-shadow(0 8px 10px rgba(0,0,0,.55));
+        }
+        #contactModal .contact-details { margin-top: 6px; }
+        .contact-item {
+            padding: 14px 18px;
+            margin-bottom: 18px !important;
+            border-radius: 12px;
+        }
+        .contact-item .ci { display: block; transform: translateZ(18px); }
+        .contact-item strong { color: var(--ink); }
+        .contact-item a { word-break: break-word; }
+
+        #contactModal .contact-social-icons { gap: 18px; margin-top: 26px; perspective: 600px; }
+        #contactModal .contact-social-icons a {
+            width: 48px; height: 48px;
+            background: linear-gradient(180deg, #ecdcb2 0%, #d6b675 50%, #bf9f60 100%);
+            border: 1px solid #efe2bf;
+            color: #1b1608;
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,.5),
+                0 1px 0 #6e5d38, 0 2px 0 #54472b, 0 3px 0 #3d3421, 0 4px 0 #2c2616,
+                0 12px 16px rgba(0,0,0,.5);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        #contactModal .contact-social-icons a:hover {
+            background: linear-gradient(180deg, #f1e4c0 0%, #e5c78d 50%, #c9a96a 100%);
+            color: #1b1608;
+            transform: translateY(-5px) rotateX(18deg) rotateY(-12deg);
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,.6),
+                0 1px 0 #6e5d38, 0 2px 0 #54472b, 0 3px 0 #3d3421, 0 4px 0 #2c2616,
+                0 20px 22px rgba(0,0,0,.55), 0 0 18px rgba(214,182,117,.35);
+        }
+        #contactModal .contact-social-icons a:active { transform: translateY(2px); }
+
         @media (prefers-reduced-motion: reduce) {
-            .skill, .cv-box, .rack-card { animation: none; }
+            .skill, .cv-box, .rack-card, .nav-box, .contact-item { animation: none; }
         }
     </style>
 </head>
@@ -888,8 +973,8 @@
     <header>
         <a class="brand" href="#">TANVIR</a>
         <nav aria-label="Main navigation">
-            <button onclick="openModal('profileModal')">About</button>
-            <button onclick="openModal('contactModal')">Contact</button>
+            <button class="nav-box" onclick="openModal('profileModal')"><span>About</span></button>
+            <button class="nav-box" onclick="openModal('contactModal')"><span>Contact</span></button>
         </nav>
     </header>
 
@@ -1076,26 +1161,32 @@
         <div class="panel" style="max-width: 600px;">
             <span class="close" onclick="closeModal('contactModal')">&times;</span>
             <div class="eyebrow">GET IN TOUCH</div>
-            <h2 style="font-size: 1.8rem; margin: 12px 0 8px; color: var(--ink);">Let’s create something great.</h2>
-            <p style="font-size: 0.95rem; color: var(--muted); margin-bottom: 20px;">Every great story deserves incredible editing. Let's talk about your next project!</p>
-            
+            <h2 class="contact-title">Let’s create something great.</h2>
+            <p style="font-size: 0.95rem; color: var(--muted); margin-bottom: 22px;">Every great story deserves incredible editing. Let's talk about your next project!</p>
+
             <div class="contact-details">
-                <p>
-                    <i class="fas fa-envelope" style="color: var(--gold); margin-right: 10px;"></i>
-                    <strong>Email:</strong> <a href="mailto:tanvir.hassan7242@gmail.com">tanvir.hassan7242@gmail.com</a>
+                <p class="contact-item">
+                    <span class="ci">
+                        <i class="fas fa-envelope" style="color: var(--gold); margin-right: 10px;"></i>
+                        <strong>Email:</strong> <a href="mailto:tanvir.hassan7242@gmail.com">tanvir.hassan7242@gmail.com</a>
+                    </span>
                 </p>
-                <p>
-                    <i class="fas fa-phone-alt" style="color: var(--gold); margin-right: 10px;"></i>
-                    <strong>Phone:</strong> 
-                    <a href="tel:+8801710426632">017104-26632</a> / 
-                    <a href="tel:+8801603549938">016035-49938</a>
+                <p class="contact-item">
+                    <span class="ci">
+                        <i class="fas fa-phone-alt" style="color: var(--gold); margin-right: 10px;"></i>
+                        <strong>Phone:</strong>
+                        <a href="tel:+8801710426632">017104-26632</a> /
+                        <a href="tel:+8801603549938">016035-49938</a>
+                    </span>
                 </p>
-                <p>
-                    <i class="fas fa-map-marker-alt" style="color: var(--gold); margin-right: 10px;"></i>
-                    <strong>Location:</strong> 
-                    <a href="https://www.google.com/maps/search/?api=1&query=Taltola+Govt.+Staff+Quarter,+Agargaon,+Dhaka" target="_blank">
-                        Agargaon Taltola Gov't Staff Quarter, Sher e Bangla Nagar, Dhaka-1207
-                    </a>
+                <p class="contact-item">
+                    <span class="ci">
+                        <i class="fas fa-map-marker-alt" style="color: var(--gold); margin-right: 10px;"></i>
+                        <strong>Location:</strong>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Taltola+Govt.+Staff+Quarter,+Agargaon,+Dhaka" target="_blank">
+                            Agargaon Taltola Gov't Staff Quarter, Sher e Bangla Nagar, Dhaka-1207
+                        </a>
+                    </span>
                 </p>
             </div>
 
@@ -1229,7 +1320,7 @@
         }
 
         // 3D tilt + light that follows the mouse on every gold box
-        document.querySelectorAll('.skill, .cv-box, .rack-card').forEach(el => {
+        document.querySelectorAll('.skill, .cv-box, .rack-card, .nav-box, .contact-item').forEach(el => {
             el.addEventListener('mousemove', e => {
                 const r = el.getBoundingClientRect();
                 const x = (e.clientX - r.left) / r.width - 0.5;
