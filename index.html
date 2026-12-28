@@ -315,13 +315,14 @@ if(!F.email.checkValidity()||!d.email)return say('Please enter a valid email add
 if(!d.iso)return say('Please select your country.');
 const num=P.parsePhoneNumberFromString(d.mobile,d.iso);
 if(!num||!num.isValid()||!['MOBILE','FIXED_LINE_OR_MOBILE'].includes(num.getType())||/(\d)\1{6,}|1234567|7654321/.test(num.nationalNumber))return say('Enter a real mobile number for the selected country.');
-const body={name:d.name,email:d.email,mobile:num.number,country:N.of(d.iso),project_type:d.project,details:d.details,_subject:'New project inquiry from '+d.name,_honey:d._honey,_template:'table'};
-$('sb').disabled=true;say('Sending...','#94A3B8');
-try{const r=await fetch('https://formsubmit.co/ajax/tanvir.hassan7242@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
-const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;F.reset();say('Sent. Thank you!','#6ee7b7');}
-catch(x){say('Could not send. ');const l=document.createElement('a');l.target='_blank';l.className='underline text-cyanAccent';l.textContent='Send with Gmail instead';
-l.href='https://mail.google.com/mail/?view=cm&to=tanvir.hassan7242@gmail.com&su='+encodeURIComponent(body._subject)+'&body='+encodeURIComponent('Name: '+d.name+'\nEmail: '+d.email+'\nMobile: '+body.mobile+'\nProject: '+d.project+'\n\n'+d.details);$('st').append(l);}
-$('sb').disabled=false;});
+const to='tanvir.hassan7242@gmail.com',su='New project inquiry from '+d.name,
+txt='Name: '+d.name+'\nEmail: '+d.email+'\nMobile: '+num.number+'\nCountry: '+N.of(d.iso)+'\nProject: '+d.project+'\n\n'+d.details,
+q='su='+encodeURIComponent(su)+'&body='+encodeURIComponent(txt),
+web='https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&'+q,
+app='mailto:'+to+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(txt);
+if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))location.href=app;
+else{const w=window.open(web,'_blank');if(w)w.opener=null;else location.href=web;}
+say('Your message is ready in your email. Press Send there.','#6ee7b7');});
 </script>
 <canvas id="bok" aria-hidden="true"></canvas>
 <script>
